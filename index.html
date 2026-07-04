@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="true" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; }
+    ::placeholder { color: #b79aa6; opacity: 1; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #d9718e !important; }
+  </style>
+</helmet>
+
+<div style="min-height:100vh; width:100%; background:#fbf1e7; font-family:'Inter',sans-serif; color:#2a1620;">
+
+  <!-- HERO -->
+  <section style="background:#241320; padding:88px 24px 72px; text-align:center;">
+    <div style="max-width:720px; margin:0 auto;">
+      <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:26px;">
+        <span style="width:28px; height:1px; background:#d9718e;"></span>
+        <span style="font-size:12px; letter-spacing:2.5px; font-weight:600; color:#e08aa0; text-transform:uppercase;">Rose Era &middot; Private Coaching</span>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif; font-weight:500; font-size:44px; line-height:1.2; color:#f7ece4; margin:0 0 22px;">
+        Curious if coaching is right for you? <span style="font-style:italic; color:#e08aa0;">Start here.</span>
+      </h1>
+      <p style="font-size:17px; line-height:1.7; color:#c9a3b0; max-width:500px; margin:0 auto;">
+        Six short questions &mdash; no essays, no pressure. Just enough for us to understand where you are and reach back out.
+      </p>
+      <div style="margin-top:30px; font-size:13px; letter-spacing:0.5px; color:#9d7f8b;">
+        About 60 seconds &nbsp;&middot;&nbsp; Private &amp; confidential &nbsp;&middot;&nbsp; No obligation
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section style="padding:0 24px 96px;">
+    <div style="max-width:640px; margin:-40px auto 0; background:#ffffff; border:1px solid #ecdfd5; border-radius:2px; box-shadow:0 24px 60px -30px rgba(36,19,32,0.35); overflow:hidden;">
+
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="text-align:center; padding:72px 40px;">
+          <div style="font-family:'Playfair Display',serif; font-style:italic; font-size:16px; letter-spacing:1px; color:#e08aa0; text-transform:uppercase; margin-bottom:14px;">Received</div>
+          <div style="font-family:'Playfair Display',serif; font-size:30px; color:#2a1620; margin-bottom:18px;">Thank you, {{ firstName }}.</div>
+          <p style="font-size:16px; line-height:1.7; color:#4a3540; max-width:420px; margin:0 auto;">
+            That's it &mdash; you're done. Reaching out is often the hardest part, and you just did it.
+            I read every application personally and will email you within 24&ndash;48 hours with next steps.
+          </p>
+          <p style="font-size:14px; color:#9d7f8b; margin-top:22px;">Take a breath. This part is handled.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <!-- progress -->
+          <div style="height:3px; background:#f2e6dc; width:100%;">
+            <div style="height:100%; background:#d9718e; width:{{ progressPct }}; transition:width 0.3s ease;"></div>
+          </div>
+
+          <form
+            name="coaching-interest"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            onSubmit="{{ handleSubmit }}"
+            style="padding:16px 44px 44px;"
+          >
+            <input type="hidden" name="form-name" value="coaching-interest" />
+            <p style="display:none;">
+              <label>Don't fill this out if you're human: <input name="bot-field" onChange="{{ noop }}" /></label>
+            </p>
+
+            <!-- Q1 name -->
+            <div style="padding:32px 0 28px; border-bottom:1px solid #f0e4da;">
+              <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+                <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:#e08aa0;">01</span>
+                <span style="font-size:11px; letter-spacing:1.5px; font-weight:600; color:#b48c98; text-transform:uppercase;">Getting acquainted</span>
+              </div>
+              <label style="display:block; font-family:'Playfair Display',serif; font-size:22px; color:#2a1620; margin-bottom:16px;">What's your name?</label>
+              <input type="text" name="name" required="true" value="{{ formData.name }}" onChange="{{ onNameChange }}" placeholder="First name is fine" style="width:100%; box-sizing:border-box; padding:13px 2px; font-size:17px; font-family:'Inter',sans-serif; border:none; border-bottom:1px solid #ddc9be; color:#2a1620; background:transparent;" />
+            </div>
+
+            <!-- Q2 contact -->
+            <div style="padding:28px 0; border-bottom:1px solid #f0e4da;">
+              <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+                <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:#e08aa0;">02</span>
+                <span style="font-size:11px; letter-spacing:1.5px; font-weight:600; color:#b48c98; text-transform:uppercase;">Where to reach you</span>
+              </div>
+              <label style="display:block; font-family:'Playfair Display',serif; font-size:22px; color:#2a1620; margin-bottom:16px;">Where should I follow up?</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+                <div>
+                  <div style="font-size:11px; letter-spacing:1px; color:#a08a92; text-transform:uppercase; margin-bottom:8px;">Email</div>
+                  <input type="email" name="email" required="true" value="{{ formData.email }}" onChange="{{ onEmailChange }}" placeholder="you@email.com" style="width:100%; box-sizing:border-box; padding:12px 2px; font-size:16px; font-family:'Inter',sans-serif; border:none; border-bottom:1px solid #ddc9be; color:#2a1620; background:transparent;" />
+                </div>
+                <div>
+                  <div style="font-size:11px; letter-spacing:1px; color:#a08a92; text-transform:uppercase; margin-bottom:8px;">Phone</div>
+                  <input type="tel" name="phone" required="true" value="{{ formData.phone }}" onChange="{{ onPhoneChange }}" placeholder="For a quick text" style="width:100%; box-sizing:border-box; padding:12px 2px; font-size:16px; font-family:'Inter',sans-serif; border:none; border-bottom:1px solid #ddc9be; color:#2a1620; background:transparent;" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Q3 age -->
+            <div style="padding:28px 0; border-bottom:1px solid #f0e4da;">
+              <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+                <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:#e08aa0;">03</span>
+                <span style="font-size:11px; letter-spacing:1.5px; font-weight:600; color:#b48c98; text-transform:uppercase;">A little context</span>
+              </div>
+              <label style="display:block; font-family:'Playfair Display',serif; font-size:22px; color:#2a1620; margin-bottom:16px;">What's your age range?</label>
+              <select name="age_range" required="true" value="{{ formData.ageRange }}" onChange="{{ onAgeChange }}" style="width:100%; box-sizing:border-box; padding:12px 2px; font-size:16px; font-family:'Inter',sans-serif; border:none; border-bottom:1px solid #ddc9be; color:#2a1620; background:transparent;">
+                <option value="">Select one</option>
+                <option value="Under 30">Under 30</option>
+                <option value="30–39">30&ndash;39</option>
+                <option value="40–49">40&ndash;49</option>
+                <option value="50–59">50&ndash;59</option>
+                <option value="60+">60+</option>
+              </select>
+            </div>
+
+            <!-- Q4 struggle -->
+            <div style="padding:28px 0; border-bottom:1px solid #f0e4da;">
+              <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+                <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:#e08aa0;">04</span>
+                <span style="font-size:11px; letter-spacing:1.5px; font-weight:600; color:#b48c98; text-transform:uppercase;">Where you are now</span>
+              </div>
+              <label style="display:block; font-family:'Playfair Display',serif; font-size:22px; color:#2a1620; margin-bottom:6px;">What's weighing on you most right now?</label>
+              <p style="font-size:14px; color:#9d7f8b; margin:0 0 16px;">One or two sentences is plenty &mdash; whatever's true.</p>
+              <textarea name="struggle" required="true" value="{{ formData.struggle }}" onChange="{{ onStruggleChange }}" placeholder="I'm exhausted from always being the strong one..." rows="3" style="width:100%; box-sizing:border-box; padding:12px 2px; font-size:16px; font-family:'Inter',sans-serif; border:none; border-bottom:1px solid #ddc9be; color:#2a1620; background:transparent; resize:vertical;"></textarea>
+            </div>
+
+            <!-- Q5 success -->
+            <div style="padding:28px 0; border-bottom:1px solid #f0e4da;">
+              <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+                <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:#e08aa0;">05</span>
+                <span style="font-size:11px; letter-spacing:1.5px; font-weight:600; color:#b48c98; text-transform:uppercase;">Defining success</span>
+              </div>
+              <label style="display:block; font-family:'Playfair Display',serif; font-size:22px; color:#2a1620; margin-bottom:6px;">What would make coaching a success for you?</label>
+              <p style="font-size:14px; color:#9d7f8b; margin:0 0 16px;">Choose any that resonate.</p>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <sc-for list="{{ successOptions }}" as="opt" hint-placeholder-count="5">
+                  <label style="display:flex; align-items:center; gap:10px; font-size:15px; color:#2a1620; cursor:pointer; padding:12px 14px; border:1px solid {{ opt.borderColor }}; border-radius:3px; background:{{ opt.bg }};">
+                    <input type="checkbox" checked="{{ opt.checked }}" onChange="{{ opt.toggle }}" style="width:16px; height:16px; accent-color:#7c2743; flex-shrink:0;" />
+                    {{ opt.label }}
+                  </label>
+                </sc-for>
+                <input type="hidden" name="success_factors" value="{{ successValue }}" />
+              </div>
+            </div>
+
+            <!-- Q6 readiness -->
+            <div style="padding:28px 0 8px;">
+              <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:14px;">
+                <span style="font-family:'Playfair Display',serif; font-style:italic; font-size:22px; color:#e08aa0;">06</span>
+                <span style="font-size:11px; letter-spacing:1.5px; font-weight:600; color:#b48c98; text-transform:uppercase;">Timing</span>
+              </div>
+              <label style="display:block; font-family:'Playfair Display',serif; font-size:22px; color:#2a1620; margin-bottom:16px;">How ready are you to begin?</label>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <sc-for list="{{ readinessOptions }}" as="opt" hint-placeholder-count="3">
+                  <label style="display:flex; align-items:center; gap:10px; font-size:15px; color:#2a1620; cursor:pointer; padding:12px 14px; border:1px solid {{ opt.borderColor }}; border-radius:3px; background:{{ opt.bg }};">
+                    <input type="radio" name="readiness_radio" checked="{{ opt.checked }}" onChange="{{ opt.select }}" style="width:16px; height:16px; accent-color:#7c2743; flex-shrink:0;" />
+                    {{ opt.label }}
+                  </label>
+                </sc-for>
+                <input type="hidden" name="readiness" value="{{ formData.readiness }}" />
+              </div>
+            </div>
+
+            <sc-if value="{{ error }}" hint-placeholder-val="{{ false }}">
+              <p style="color:#a3243f; font-size:14px; margin:20px 0 0;">Something went wrong sending this &mdash; please try again.</p>
+            </sc-if>
+
+            <button type="submit" disabled="{{ submitting }}" style="width:100%; margin-top:32px; background:#7c2743; color:#fdf3ea; border:none; padding:17px; font-size:13px; letter-spacing:1.5px; font-weight:600; text-transform:uppercase; border-radius:3px; cursor:pointer;" style-hover="background:#912c4d;">
+              {{ submitLabel }}
+            </button>
+            <p style="text-align:center; font-size:12px; color:#a08a92; margin-top:16px;">Your answers stay private between us.</p>
+            <p style="text-align:center; font-size:12px; line-height:1.6; color:#b39aa4; margin-top:20px; padding-top:16px; border-top:1px solid #f0e4da;">
+              Submitting this form is a request for a complimentary 30-minute BLOOM Strategy Session, not a booking or purchase.
+              It's a no-obligation conversation to see if coaching is the right fit &mdash; availability is limited, and being accepted isn't guaranteed.
+            </p>
+            <p style="text-align:center; font-size:12px; line-height:1.6; color:#b39aa4; margin-top:10px;">
+              Please note: coaching packages are a commitment to your growth and are non-refundable once purchased.
+            </p>
+          </form>
+        </div>
+      </sc-if>
+
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    formData: { name: "", email: "", phone: "", ageRange: "", struggle: "", readiness: "" },
+    successFactors: [],
+    submitting: false,
+    submitted: false,
+    error: false,
+  };
+
+  successChoices = [
+    "Rebuilding my self-image and confidence",
+    "Resting and setting boundaries without guilt",
+    "Reconnecting with my body",
+    "Learning to trust my own intuition again",
+    "Having a private space to be fully honest",
+  ];
+
+  readinessChoices = [
+    "Ready now — I want to start soon",
+    "Exploring — not sure yet, want to talk it through",
+    "Just curious for the future",
+  ];
+
+  onField = (key) => (e) => {
+    const value = e.target.value;
+    this.setState((s) => ({ formData: { ...s.formData, [key]: value } }));
+  };
+
+  onNameChange = this.onField("name");
+  onEmailChange = this.onField("email");
+  onPhoneChange = this.onField("phone");
+  onAgeChange = this.onField("ageRange");
+  onStruggleChange = this.onField("struggle");
+
+  toggleSuccess = (label) => () => {
+    this.setState((s) => {
+      const has = s.successFactors.includes(label);
+      return { successFactors: has ? s.successFactors.filter((w) => w !== label) : [...s.successFactors, label] };
+    });
+  };
+
+  selectReadiness = (label) => () => {
+    this.setState((s) => ({ formData: { ...s.formData, readiness: label } }));
+  };
+
+  noop = () => {};
+
+  encode(data) {
+    return Object.keys(data)
+      .map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(data[k]))
+      .join("&");
+  }
+
+  handleSubmit = (e) => {
+    e.preventDefault();
+    if (this.state.submitting) return;
+    this.setState({ submitting: true, error: false });
+    const payload = {
+      "form-name": "coaching-interest",
+      name: this.state.formData.name,
+      email: this.state.formData.email,
+      phone: this.state.formData.phone,
+      age_range: this.state.formData.ageRange,
+      struggle: this.state.formData.struggle,
+      success_factors: this.state.successFactors.join(", "),
+      readiness: this.state.formData.readiness,
+    };
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: this.encode(payload),
+    })
+      .then(() => this.setState({ submitting: false, submitted: true }))
+      .catch(() => this.setState({ submitting: false, error: true }));
+  };
+
+  renderVals() {
+    const factors = this.state.successFactors;
+    const successOptions = this.successChoices.map((label) => {
+      const checked = factors.includes(label);
+      return {
+        label,
+        checked,
+        toggle: this.toggleSuccess(label),
+        borderColor: checked ? "#d9718e" : "#ecdfd5",
+        bg: checked ? "#fdf1f4" : "#fdfaf7",
+      };
+    });
+
+    const readinessOptions = this.readinessChoices.map((label) => {
+      const checked = this.state.formData.readiness === label;
+      return {
+        label,
+        checked,
+        select: this.selectReadiness(label),
+        borderColor: checked ? "#d9718e" : "#ecdfd5",
+        bg: checked ? "#fdf1f4" : "#fdfaf7",
+      };
+    });
+
+    const fd = this.state.formData;
+    const requiredFilled = [fd.name, fd.email, fd.phone, fd.ageRange, fd.struggle, fd.readiness].filter(
+      (v) => v && v.trim && v.trim().length > 0
+    ).length;
+    const progressPct = Math.round((requiredFilled / 6) * 100) + "%";
+
+    const firstName = (fd.name || "").trim().split(" ")[0] || "there";
+
+    return {
+      formData: fd,
+      onField: this.onField,
+      onNameChange: this.onNameChange,
+      onEmailChange: this.onEmailChange,
+      onPhoneChange: this.onPhoneChange,
+      onAgeChange: this.onAgeChange,
+      onStruggleChange: this.onStruggleChange,
+      noop: this.noop,
+      successOptions,
+      successValue: factors.join(", "),
+      readinessOptions,
+      progressPct,
+      submitting: this.state.submitting,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      error: this.state.error,
+      submitLabel: this.state.submitting ? "Sending…" : "Send My Application →",
+      firstName,
+      handleSubmit: this.handleSubmit,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
