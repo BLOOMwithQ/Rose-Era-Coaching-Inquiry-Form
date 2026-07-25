@@ -64,12 +64,11 @@
             <div style="height:100%; background:#d9718e; width:{{ progressPct }}; transition:width 0.3s ease;"></div>
           </div>
 
-          <form
-            name="coaching-interest"
-            data-netlify="true"
-            netlify-honeypot="bot-field"
-            onSubmit="{{ handleSubmit }}"
-            style="padding:16px 44px 44px;"
+      <form id="coaching-form" name="coaching-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="coaching-interest" />
+        <p class="hidden">
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
           >
             <input type="hidden" name="form-name" value="coaching-interest" />
             <p style="display:none;">
